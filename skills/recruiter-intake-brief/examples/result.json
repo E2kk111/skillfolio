@@ -1,0 +1,10 @@
+{
+  "format": "skillfolio.exchange.v1",
+  "kind": "result",
+  "task_id": "synthetic-intake-01",
+  "agent": "Example intake assistant v1",
+  "model": "Illustrative fixture",
+  "output": "Role and logistics\nRecruiting coordinator, weekdays in the Chicago office.\n\nRequirements\nInterview scheduling experience.\n\nPreferences\nExperience with an applicant tracking system.\n\nOpen questions\nWhat is the start date? Is the role permanent, temporary, or contract? What is the approved pay range?",
+  "cost_usd": 0.035,
+  "elapsed_seconds": 12.4
+}

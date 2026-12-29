@@ -1,0 +1,12 @@
+{
+  "format": "skillfolio.exchange.v1",
+  "kind": "task",
+  "task_id": "synthetic-intake-01",
+  "title": "Recruiting coordinator",
+  "brief": "We need a recruiting coordinator for weekday coverage in our Chicago office. Interview scheduling experience is required. Experience with an applicant tracking system is preferred. The hiring manager has yet to confirm the start date, employment type, or pay range.",
+  "buyer_terms": {
+    "fixed_reward_usd": 25,
+    "delivery_window_minutes": 120,
+    "rubric": "recruiter-intake-brief@0.1.0"
+  }
+}

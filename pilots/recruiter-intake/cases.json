@@ -1,0 +1,122 @@
+[
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-01",
+    "title": "Recruiting coordinator",
+    "brief": "We need a recruiting coordinator for weekday coverage in our Chicago office. Interview scheduling experience is required. Experience with an applicant tracking system is preferred. The hiring manager has yet to confirm the start date, employment type, or pay range.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-02",
+    "title": "Warehouse shift lead",
+    "brief": "The distribution center needs a warehouse shift lead in Aurora for a weekend shift. Two years of shift supervision is required. Inventory software experience is preferred. The call notes say Saturday and Sunday, while the written request says Friday through Sunday. Please confirm the days and whether the role is temporary.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-03",
+    "title": "Accounts payable clerk",
+    "brief": "We are hiring an accounts payable clerk for a six-month assignment in Naperville. Invoice reconciliation experience is required. Healthcare invoicing is helpful. The manager approved a pay range of $24 to $28 an hour. Remote eligibility is still under review.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-04",
+    "title": "Facilities scheduler",
+    "brief": "Create an intake for a full-time facilities scheduler in Evanston. The scheduler needs work-order coordination experience. A CMMS background is preferred. The main site is confirmed, but the manager has yet to say whether travel to other sites is required.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-05",
+    "title": "Customer support trainer",
+    "brief": "We need a trainer to onboard customer support staff. The posting should say remote within Illinois. Prior experience developing training material is required. Spanish is helpful, according to the manager. The manager will confirm the pay band and onboarding date after finance review.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-06",
+    "title": "Inventory analyst",
+    "brief": "Inventory analyst for our Joliet office, Monday to Friday. Spreadsheet skills are required. SQL familiarity is preferred. The finance note lists $60,000 to $65,000 a year, while the hiring manager's note says the cap is $62,000. Confirm the approved range.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-07",
+    "title": "Scheduling coordinator",
+    "brief": "A scheduling coordinator will manage room calendars for a fictional outpatient office. Calendar management experience is required. Familiarity with a scheduling application is preferred. This is an onsite position. The team has yet to confirm the office location or weekly hours.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-08",
+    "title": "Dispatch administrator",
+    "brief": "We need a dispatch administrator in Schaumburg for evening coverage. Experience coordinating driver schedules is required. Experience with a ticketing tool is a plus. One note lists 3 p.m. to 11 p.m., and a later note says the exact hours are pending. Confirm the shift hours.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-09",
+    "title": "Project coordinator",
+    "brief": "A part-time project coordinator will track milestones and meeting actions in Chicago. Weekly availability is 20 hours. Experience maintaining project trackers is required. The manager described procurement experience as optional. The team will confirm which weekdays are needed.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  },
+  {
+    "format": "skillfolio.exchange.v1",
+    "kind": "task",
+    "task_id": "synthetic-intake-10",
+    "title": "Training operations assistant",
+    "brief": "We need a training operations assistant for a three-month contract in Oak Brook. The required work includes booking sessions and maintaining attendance records. The manager said learning management system experience may be useful but has not decided whether it is required. There is no approved pay range in the notes.",
+    "buyer_terms": {
+      "fixed_reward_usd": 25,
+      "delivery_window_minutes": 120,
+      "rubric": "recruiter-intake-brief@0.1.0"
+    }
+  }
+]

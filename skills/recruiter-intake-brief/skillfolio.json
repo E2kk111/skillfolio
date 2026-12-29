@@ -1,0 +1,32 @@
+{
+  "name": "recruiter-intake-brief",
+  "version": "0.1.0",
+  "exchange_format": "skillfolio.exchange.v1",
+  "instructions": "SKILL.md",
+  "required_input": "Hiring-manager notes in the task brief, with any buyer-specified criteria",
+  "expected_output": "A draft job order with role and logistics, requirements, preferences, and open questions",
+  "acceptance_criteria": [
+    {
+      "id": "source-fidelity",
+      "required": true,
+      "description": "Every concrete claim is supported by the brief, and material supplied details are preserved."
+    },
+    {
+      "id": "requirements-and-preferences",
+      "required": true,
+      "description": "Mandatory qualifications and preferences are attributed to the brief and appear separately."
+    },
+    {
+      "id": "open-questions",
+      "required": true,
+      "description": "Material omissions and inconsistent source details are flagged as questions for the hiring manager."
+    },
+    {
+      "id": "deliverable",
+      "required": true,
+      "description": "The result is a readable, structured draft job order ready for recruiter review."
+    }
+  ],
+  "example_task": "examples/task.json",
+  "example_result": "examples/result.json"
+}
