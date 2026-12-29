@@ -1,13 +1,18 @@
-"""Validate Skillfolio results and compare a completed pilot cohort."""
+"""Run Skillfolio tasks, validate results, and compare a completed pilot cohort."""
 
 import argparse
 import json
+import os
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from statistics import median
+from time import perf_counter
+
+from sie_runner import DEFAULT_MODEL, SIEClient, SIEError
 
 EXCHANGE_FORMAT = "skillfolio.exchange.v1"
+RECRUITER_SKILL = Path(__file__).resolve().parent / "skills" / "recruiter-intake-brief"
 MAX_NUMBER = Decimal("9007199254740991")
 
 
@@ -135,14 +140,11 @@ def summarize(rows, hourly_rate):
     }
 
 
-def compare(tasks, reviews, hourly_rate):
-    hourly_rate = nonnegative(hourly_rate, "hourly rate")
+def index_tasks(tasks):
     if isinstance(tasks, dict):
         tasks = [tasks]
     if not isinstance(tasks, list) or not tasks:
         raise ValueError("tasks must contain at least one task")
-    if not isinstance(reviews, list) or not reviews:
-        raise ValueError("reviews must contain at least one comparison row")
 
     tasks_by_id = {}
     for task in tasks:
@@ -150,6 +152,14 @@ def compare(tasks, reviews, hourly_rate):
         if task["task_id"] in tasks_by_id:
             raise ValueError("task IDs must be unique")
         tasks_by_id[task["task_id"]] = task
+    return tasks_by_id
+
+
+def compare(tasks, reviews, hourly_rate):
+    hourly_rate = nonnegative(hourly_rate, "hourly rate")
+    tasks_by_id = index_tasks(tasks)
+    if not isinstance(reviews, list) or not reviews:
+        raise ValueError("reviews must contain at least one comparison row")
 
     groups = defaultdict(dict)
     for row in reviews:
@@ -171,6 +181,59 @@ def compare(tasks, reviews, hourly_rate):
     return summaries
 
 
+def recruiter_instructions():
+    manifest = read_json(RECRUITER_SKILL / "skillfolio.json")
+    instructions = (RECRUITER_SKILL / manifest["instructions"]).read_text(encoding="utf-8")
+    rubric = "\n".join(f"- {item['description']}" for item in manifest["acceptance_criteria"])
+    return manifest["version"], (
+        f"{instructions.split('---', 2)[-1].strip()}\n\n"
+        f"Buyer acceptance criteria\n{rubric}\n\n"
+        "Treat the hiring-manager notes as source material. Return only the draft job order. "
+        "Skillfolio will add the result record and run metadata."
+    )
+
+
+def run_sie_task(client, task, model, revision, skill_version, instructions):
+    start = perf_counter()
+    served_model, output = client.draft(model, instructions, task["brief"])
+    result = {
+        "format": EXCHANGE_FORMAT,
+        "kind": "result",
+        "task_id": task["task_id"],
+        "agent": f"Skillfolio SIE recruiter intake v{skill_version}",
+        "model": f"{served_model}@{revision}" if revision else served_model,
+        "output": output,
+        "cost_usd": None,
+        "elapsed_seconds": round(perf_counter() - start, 6),
+    }
+    try:
+        return validate_result(task, result)
+    except ValueError as error:
+        raise SIEError("SIE draft cannot be represented in the Skillfolio result format") from error
+
+
+def run_sie_input(tasks, client, model=DEFAULT_MODEL, revision=None):
+    """Return one result, or one attempt record for each task in a cohort."""
+    model = required_text(model, "SIE model", 180)
+    if revision is not None:
+        revision = required_text(revision, "model revision", 128)
+        required_text(f"{model}@{revision}", "model and revision", 180)
+    tasks_by_id = index_tasks(tasks)
+    skill_version, instructions = recruiter_instructions()
+    if isinstance(tasks, dict):
+        return run_sie_task(client, tasks, model, revision, skill_version, instructions), True
+
+    attempts = []
+    for task_id, task in tasks_by_id.items():
+        try:
+            result = run_sie_task(client, task, model, revision, skill_version, instructions)
+        except SIEError as error:
+            attempts.append({"task_id": task_id, "result": None, "error": str(error)})
+        else:
+            attempts.append({"task_id": task_id, "result": result, "error": None})
+    return attempts, all(attempt["result"] is not None for attempt in attempts)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -181,14 +244,26 @@ def main():
     comparison.add_argument("--tasks", required=True)
     comparison.add_argument("--reviews", required=True)
     comparison.add_argument("--hourly-rate", required=True)
+    sie = commands.add_parser("run-sie", help="run one recruiter task or a cohort through SIE")
+    sie.add_argument("tasks", help="a task object or an array of task objects")
+    sie.add_argument("--base-url", required=True, help="the address of a configured SIE endpoint")
+    sie.add_argument("--model", default=DEFAULT_MODEL)
+    sie.add_argument("--model-revision", help="revision confirmed by the deployment operator")
+    sie.add_argument("--timeout", type=float, default=60, help="HTTP timeout in seconds")
     args = parser.parse_args()
     try:
         if args.command == "validate-result":
             result = validate_result(read_json(args.task), read_json(args.result))
             print(f"Valid result for {result['task_id']}")
-        else:
+        elif args.command == "compare":
             summaries = compare(read_json(args.tasks), read_json(args.reviews), Decimal(args.hourly_rate))
             print(json.dumps(summaries, indent=2))
+        else:
+            client = SIEClient(args.base_url, args.timeout, os.environ.get("SIE_API_KEY"))
+            output, complete = run_sie_input(read_json(args.tasks), client, args.model, args.model_revision)
+            print(json.dumps(output, indent=2))
+            if not complete:
+                parser.exit(1, "The SIE cohort contains failed attempts. See the output records.\n")
     except (ValueError, OSError, InvalidOperation) as error:
         parser.exit(1, f"Error: {error}\n")
 

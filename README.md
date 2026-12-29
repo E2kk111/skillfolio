@@ -21,7 +21,7 @@ The package follows the [Agent Skills format](https://agentskills.io/specificati
 
 ## Run the toolkit
 
-Use Python 3.10 or later. The commands use local JSON files and the standard library.
+Use Python 3.10 or later. The toolkit uses the standard library.
 
 ```sh
 python3 skillfolio.py validate-result \
@@ -38,12 +38,15 @@ python3 -m unittest discover -s tests
 
 The comparison example uses fictional costs and review outcomes. The [ten-brief pilot](pilots/recruiter-intake/README.md) explains how to run the existing extractor alongside two proposed HarnessRouter configurations, conduct blinded recruiter review, and compare time and cost per approved brief.
 
+An [optional Superlinked SIE runner](pilots/recruiter-intake/README.md#run-with-superlinked-sie) can draft one brief or execute the ten-brief cohort against a configured endpoint. The output uses the same task IDs and result format.
+
 ## Proposed partnerships
 
 | Partner | Pilot role |
 | --- | --- |
 | [HarnessRouter](https://github.com/HarnessRouter/harnessrouter) | Use one agent execution API to run two configurations against the same synthetic briefs. |
+| [Superlinked](https://github.com/superlinked/sie) | Evaluate a reference SIE deployment for recruiter intake and reconcile inference charges with buyer-reviewed work. |
 | [Liquid Compute](https://liquidcompute.com/product) | Obtain GPU capacity quotes for a compatible self-hosted benchmark. |
 | [CABEZON](https://cabezon-ai.eth.limo/) | Test whether a buyer agent can find one Skillfolio service listing and receive a buyer-reviewed outcome. See the [partnership proposal](pilots/cabezon.md). |
 
-The [Skillfolio private preview](https://skillfolio-studio.adabakadiri.chatgpt.site/#taskmaster) supports hosted extraction, result import, buyer review, and simulated awards. This repository provides the first skill and offline evaluation tools. Automated routing across external providers, partner integrations, and real payouts are proposed.
+The [Skillfolio private preview](https://skillfolio-studio.adabakadiri.chatgpt.site/#taskmaster) supports hosted extraction, result import, buyer review, and simulated awards. This repository provides the first skill, offline evaluation tools, and an optional SIE pilot command. Automated routing across external providers, partner integrations, and real payouts are proposed.
