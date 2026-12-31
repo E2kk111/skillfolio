@@ -4,7 +4,7 @@ Run the existing recruiter intake skill against two configurations. Each attempt
 
 ## Run the synthetic comparison
 
-From the repository root with Python 3.11 or newer:
+Run these commands from the repository root with Python 3.11 or newer.
 
 ```sh
 python3 -m venv .venv
@@ -29,18 +29,18 @@ To compare both prompt versions on a configured tool-capable model, add `--model
 
 ## Run the Aquaduck pilot
 
-Use Aquaduck's [local OpenAI-compatible API](https://github.com/supermodel-labs/aqd/blob/main/docs/getting-started.md) on supported hardware you control. Use only fictional briefs in this benchmark. Export the current extractor's results using the same task IDs as the [ten cases](../pilots/recruiter-intake/cases.json). Use a single result or a JSON array of results. A failed extractor attempt can be recorded as an object with `task_id`, `result: null`, and `error`.
+Use Aquaduck's [local OpenAI-compatible API](https://github.com/supermodel-labs/aqd/blob/main/docs/getting-started.md) on supported hardware you control. Use only fictional briefs in this benchmark. In Taskmaster, export the task and the review record after running the existing extractor. Supply the task export to `--cases` and the review export to `--baseline-results`. For a cohort, use arrays of task and review objects. If the review includes other agents, add `--baseline-agent` with the exact extractor name. The runner also accepts standalone results. A failed extractor attempt can be recorded as an object with `task_id`, `result: null`, and `error`.
 
 ```sh
 .venv/bin/python -m taskmaster_eval run \
-  --out /tmp/taskmaster-aquaduck-smoke --limit 1 \
-  --baseline-results extractor-results.json \
+  --out /tmp/taskmaster-aquaduck-smoke --limit 1 --cases task.json \
+  --baseline-results extractor-review.json --baseline-agent 'Recruiter intake v1' \
   --aquaduck-url http://127.0.0.1:3716/v1 \
   --endpoint-model "$AQD_SERVED_MODEL" --model-revision "$AQD_MODEL_REVISION" \
   --hardware "$AQD_PILOT_HARDWARE"
 ```
 
-Set the model ID to the one served by Aquaduck. Record the runtime build, hardware, model revision, and quantization used. After the smoke test, use a new output folder and remove `--limit` to run all ten. For an authorized SIE endpoint, use `--sie-url` and provide `SIE_API_KEY` in the environment if the endpoint requires it. To compare completed files from another runtime, pass `--candidate-results` instead of an endpoint. The benchmark records endpoint failures and keeps going. Provider and deployment authorization belongs with the person running the endpoint.
+Set the model ID to the one served by Aquaduck. Record the runtime build, hardware, model revision, and quantization used. After the smoke test, prepare the [ten synthetic briefs](../pilots/recruiter-intake/cases.json) with matching extractor exports, use a new output folder, and remove `--limit`. For an authorized SIE endpoint, use `--sie-url` and provide `SIE_API_KEY` in the environment if the endpoint requires it. To compare completed files from another runtime, pass `--candidate-results` instead of an endpoint. The benchmark records endpoint failures and keeps going.
 
 Give the recruiter `packet.json`, `reviews-template.json`, and the [buyer rubric](../skills/recruiter-intake-brief/skillfolio.json). Keep `key.json` and the full result exports with the operator. Import the standalone JSON files in `taskmaster-results/` into Taskmaster when the buyer's task IDs match. Record the first-pass decision, review minutes, correction minutes, and assignment-to-approval time. Review both drafts under the same policy. The local fixture never supplies a buyer decision.
 
@@ -72,4 +72,4 @@ Ask Daniels for an authorized test endpoint and itemized events that show the ta
 
 Proposed pilot terms for one healthcare staffing agency. The agency sends hiring-manager notes for up to five job orders. Skillfolio delivers a draft for each with confirmed requirements, preferences, and questions to resolve. The recruiter applies the buyer rubric. Test **$25 per accepted brief**, with a **$125 maximum** for the first batch. The $25 is an illustrative offer drawn from the fixture reward. Agree the real terms with the agency before any paid work and use an invite-only workspace for buyer notes. Time the agency's current manual process on comparable work. Ask for a second paid batch after reviewing first-pass approval, turnaround, and cost from the first one.
 
-References [Damien Benveniste’s evaluation outline](https://www.theaiedge.io/p/build-an-agent-comparison-pipeline-with-pydantic) and [Pydantic Evals](https://pydantic.dev/docs/ai/evals/evals/).
+The pipeline follows Damien Benveniste’s separation of cases, trial evidence, and grades. It uses Pydantic Evals to score the saved trials. [Evaluation outline](https://www.theaiedge.io/p/build-an-agent-comparison-pipeline-with-pydantic) · [Pydantic Evals docs](https://pydantic.dev/docs/ai/evals/evals/)

@@ -12,7 +12,10 @@ from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart, ToolRetu
 from pydantic_ai.models.function import FunctionModel
 
 from sie_runner import SIEError
-from skillfolio import EXCHANGE_FORMAT, RECRUITER_SKILL, index_tasks, recruiter_instructions, run_sie_task, validate_result
+from skillfolio import (
+    EXCHANGE_FORMAT, RECRUITER_SKILL, index_tasks, recruiter_instructions, run_sie_task, validate_result,
+    validate_task,
+)
 
 from .ledger import FIXTURE_CAP_MICROS, TrialStore, exercise_budget
 
@@ -71,12 +74,36 @@ def load_plan(folder):
     return plan
 
 
-def inputs_by_task(path, tasks):
-    """Read single results, arrays of results, or the existing SIE cohort envelopes."""
+def taskmaster_result(row, agent):
+    task = validate_task(row.get("request"))
+    entries = row.get("entries")
+    if row.get("format") != EXCHANGE_FORMAT or not isinstance(entries, list) or not all(
+        isinstance(entry, dict) for entry in entries
+    ):
+        raise ValueError("Expected a Taskmaster review export")
+    selected = [entry for entry in entries if agent is None or entry.get("agent") == agent]
+    if len(selected) != 1:
+        raise ValueError("A Taskmaster review export must identify a single run for the chosen agent")
+    entry = selected[0]
+    reported = entry.get("reported_run")
+    if not isinstance(reported, dict):
+        raise ValueError("The Taskmaster review export does not include run metadata")
+    return task, {"format": EXCHANGE_FORMAT, "kind": "result", "task_id": task["task_id"],
+                  "agent": entry.get("agent"), "model": reported.get("model"), "output": entry.get("output"),
+                  "cost_usd": reported.get("cost_usd"), "elapsed_seconds": reported.get("elapsed_seconds")}
+
+
+def inputs_by_task(path, tasks, agent=None):
+    """Read result files, SIE cohort records, or native Taskmaster review exports."""
     data = read_json(path)
     rows = data if isinstance(data, list) else [data]
     output = {}
     for row in rows:
+        if isinstance(row, dict) and row.get("kind") == "review":
+            request, row = taskmaster_result(row, agent)
+            expected = tasks.get(request["task_id"])
+            if expected is None or request["brief"] != expected["brief"]:
+                raise ValueError("Taskmaster review export does not match the case brief")
         task_id = row.get("task_id") if isinstance(row, dict) else None
         if not isinstance(task_id, str) or task_id not in tasks or task_id in output:
             raise ValueError("Results must have distinct task IDs within the selected cohort")

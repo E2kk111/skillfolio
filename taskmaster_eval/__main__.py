@@ -22,7 +22,7 @@ def capture(options):
     imported, client = {}, None
     mode, model = "fixture", None
     if options.baseline_results:
-        imported["baseline"] = inputs_by_task(options.baseline_results, tasks)
+        imported["baseline"] = inputs_by_task(options.baseline_results, tasks, options.baseline_agent)
         if options.candidate_results:
             mode = "exchange"
             imported["candidate"] = inputs_by_task(options.candidate_results, tasks)
@@ -65,6 +65,7 @@ def parser():
     run.add_argument("--minimum-gain-pp", type=int, default=10)
     run.add_argument("--model", help="same Pydantic AI model for both prompt versions")
     run.add_argument("--baseline-results", type=Path)
+    run.add_argument("--baseline-agent", help="exact agent name when a Taskmaster export has several submissions")
     candidate = run.add_mutually_exclusive_group()
     candidate.add_argument("--candidate-results", type=Path)
     candidate.add_argument("--aquaduck-url", help="authorized Aquaduck OpenAI-compatible base URL")

@@ -141,15 +141,17 @@ class EndpointAndReviewTests(unittest.TestCase):
             self.addCleanup(server.shutdown)
             work = Path(directory)
             baseline = [
-                {"format": EXCHANGE_FORMAT, "kind": "result", "task_id": task["task_id"],
-                 "agent": "Extractor v1", "model": "extractor", "output": DRAFT,
-                 "cost_usd": 0.05, "elapsed_seconds": 2}
+                {"format": EXCHANGE_FORMAT, "kind": "review", "request": task,
+                 "entries": [{"agent": "Extractor v1", "output": DRAFT, "reported_run": {
+                     "model": "extractor", "cost_usd": 0.05, "elapsed_seconds": 2
+                 }}]}
                 for task in TASKS
             ]
             (work / "baseline.json").write_text(json.dumps(baseline), encoding="utf-8")
             folder = work / "run"
             command = [sys.executable, "-B", "-m", "taskmaster_eval", "run", "--out", str(folder),
                        "--limit", "2", "--baseline-results", str(work / "baseline.json"),
+                       "--baseline-agent", "Extractor v1",
                        "--aquaduck-url", f"http://127.0.0.1:{server.server_port}/v1",
                        "--endpoint-model", "aqd-fixture"]
             env = {**os.environ, "PYDANTIC_AI_NO_BANNER": "1", "PYDANTIC_AI_NO_VERSION_CHECK": "1"}
