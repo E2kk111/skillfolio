@@ -1,0 +1,50 @@
+[
+  {
+    "configuration": "Fictional configuration A",
+    "task_id": "synthetic-intake-01",
+    "earlier_run_costs_usd": [
+      0.015
+    ],
+    "result": {
+      "format": "skillfolio.exchange.v1",
+      "kind": "result",
+      "task_id": "synthetic-intake-01",
+      "agent": "Example intake assistant v1",
+      "model": "Illustrative fixture",
+      "output": "Role and logistics\nRecruiting coordinator, weekdays in the Chicago office.\n\nRequirements\nInterview scheduling and applicant tracking system experience.\n\nPreferences\nNone stated.\n\nOpen questions\nWhat is the start date? Is the role permanent, temporary, or contract? What is the approved pay range?",
+      "cost_usd": 0.035,
+      "elapsed_seconds": 12.4
+    },
+    "review": {
+      "decision": "accepted",
+      "first_pass_accepted": false,
+      "review_minutes": 1,
+      "correction_minutes": 3,
+      "time_to_approval_seconds": 300,
+      "notes": "Moved applicant tracking system experience from requirements to preferences before approving."
+    }
+  },
+  {
+    "configuration": "Fictional configuration B",
+    "task_id": "synthetic-intake-01",
+    "earlier_run_costs_usd": [],
+    "result": {
+      "format": "skillfolio.exchange.v1",
+      "kind": "result",
+      "task_id": "synthetic-intake-01",
+      "agent": "Example intake assistant v2",
+      "model": "Illustrative fixture",
+      "output": "Role and logistics\nRecruiting coordinator, weekdays in the Chicago office.\n\nRequirements\nInterview scheduling experience.\n\nPreferences\nExperience with an applicant tracking system.\n\nOpen questions\nWhat is the start date? Is the role permanent, temporary, or contract? What is the approved pay range?",
+      "cost_usd": 0.08,
+      "elapsed_seconds": 25.6
+    },
+    "review": {
+      "decision": "accepted",
+      "first_pass_accepted": true,
+      "review_minutes": 1,
+      "correction_minutes": 0,
+      "time_to_approval_seconds": 100,
+      "notes": "The scope and open questions matched the source."
+    }
+  }
+]
