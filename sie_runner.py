@@ -14,7 +14,7 @@ class SIEError(ValueError):
 
 
 class SIEClient:
-    def __init__(self, base_url, timeout, api_key=None):
+    def __init__(self, base_url, timeout, api_key=None, *, completion_options=None):
         endpoint = urlsplit(base_url)
         if (
             endpoint.scheme not in ("http", "https")
@@ -43,20 +43,20 @@ class SIEClient:
         )
         prefix = endpoint.path.rstrip("/")
         self.path = prefix + ("/chat/completions" if prefix.endswith("/v1") else "/v1/chat/completions")
+        self.completion_options = ({"max_completion_tokens": 1024, "temperature": 0, "presence_penalty": 0}
+                                   if completion_options is None else completion_options)
         self.headers = {"Accept": "application/json", "Content-Type": "application/json"}
         if api_key:
             self.headers["Authorization"] = f"Bearer {api_key}"
 
     def draft(self, model, instructions, notes):
         body = json.dumps({
+            **self.completion_options,
             "model": model,
             "messages": [
                 {"role": "system", "content": instructions},
                 {"role": "user", "content": notes},
             ],
-            "max_completion_tokens": 1024,
-            "temperature": 0,
-            "presence_penalty": 0,
         }).encode("utf-8")
         connection = self.connection_type(self.host, self.port, timeout=self.timeout)
         try:

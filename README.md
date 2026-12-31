@@ -48,6 +48,8 @@ The comparison example uses fictional costs and review outcomes. The [ten-brief 
 
 An [optional Superlinked SIE runner](pilots/recruiter-intake/README.md#run-with-superlinked-sie) can draft one brief or execute the ten-brief cohort against a configured endpoint. The output uses the same task IDs and result format.
 
+The [Taskmaster evaluation pipeline](taskmaster_eval/README.md) checks SQLite effects on repeated trials, tests a task-wide spend cap with scripted charges, and prepares a blinded comparison of the existing extractor against Aquaduck or SIE. It has its own optional Pydantic AI and Pydantic Evals dependencies.
+
 ## Proposed partnerships
 
 | Partner | Pilot role |
